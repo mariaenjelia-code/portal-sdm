@@ -1,0 +1,288 @@
+/* ===========================
+   PORTAL SDM BPK PENABUR
+   =========================== */
+
+:root{
+    --primary:#11468F;
+    --primary-dark:#0b356c;
+    --background:#f4f6f9;
+    --sidebar-width:260px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--background);
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.navbar{
+    height:70px;
+    z-index:1000;
+}
+
+.navbar-brand{
+    font-size:22px;
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.sidebar{
+
+    background:var(--primary);
+
+    min-height:calc(100vh - 70px);
+
+    color:white;
+
+    padding-top:20px;
+
+}
+
+.sidebar a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:14px 22px;
+
+    transition:.25s;
+
+    font-size:15px;
+
+}
+
+.sidebar a:hover{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+.sidebar i{
+
+    width:20px;
+
+    text-align:center;
+
+}
+
+/* ===========================
+   SUBMENU
+=========================== */
+
+.submenu{
+
+    display:none;
+
+    background:rgba(255,255,255,.08);
+
+}
+
+.submenu a{
+
+    padding-left:48px;
+
+    font-size:14px;
+
+}
+
+/* nanti JavaScript akan menambahkan class ini */
+
+.submenu.show{
+
+    display:block;
+
+}
+
+/* ===========================
+   CONTENT
+=========================== */
+
+main{
+
+    min-height:calc(100vh - 70px);
+
+}
+
+.card{
+
+    border:none;
+
+    border-radius:15px;
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.card h2{
+
+    font-weight:700;
+
+    color:var(--primary);
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+.sidebar{
+
+    min-height:auto;
+
+}
+
+}
+/* ==========================
+MENU
+========================== */
+
+.menu-link{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:14px 22px;
+
+    transition:.25s;
+
+}
+
+.menu-link:hover{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+.menu-link.active{
+
+    background:rgba(255,255,255,.12);
+
+}
+
+.menu-link.selected{
+
+    background:white;
+
+    color:#11468F;
+
+    font-weight:600;
+
+}
+
+.menu-link .arrow{
+
+    transition:.3s;
+
+}
+
+.menu-link.active .arrow{
+
+    transform:rotate(90deg);
+
+}
+
+.submenu{
+
+    display:none;
+
+}
+
+.submenu.show{
+
+    display:block;
+
+    animation:fade .25s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(-8px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+/*==============================
+Dashboard
+==============================*/
+
+.dashboard-card{
+
+    border:none;
+
+    border-radius:18px;
+
+    transition:.3s;
+
+    cursor:pointer;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+}
+
+.dashboard-card h2{
+
+    font-weight:700;
+
+    color:#11468F;
+
+}
+
+.dashboard-card button{
+
+    border-radius:12px;
+
+    padding:12px;
+
+}
