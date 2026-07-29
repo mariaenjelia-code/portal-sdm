@@ -1,3 +1,9 @@
+// ================================
+// LINK PORTAL SDM
+// ================================
+
+
+
 const menuData = [
     {
         title: "Dashboard",
@@ -49,7 +55,7 @@ const menuData = [
                     {
                         title: "TA 2026/2027",
                         type: "link",
-                        url: "https://docs.google.com/spreadsheets/d/1BJvuWwBvw5lS5NFEOD6D4MXMyg1YV3r8/edit?usp=sharing&ouid=114555098580813686441&rtpof=true&sd=true"
+                        url: "https://docs.google.com/spreadsheets/d/1yGOgpqghLp0qcc7HHle2GGaGArkOBP-i1WKa9tvDJFc/edit?usp=sharing"
                     },
                     
                 ]
@@ -1019,3 +1025,14 @@ const menuData = [
     }
 
 ];
+window.links = {
+
+        dataGuru: "https://docs.google.com/spreadsheets/d/1BJvuWwBvw5lS5NFEOD6D4MXMyg1YV3r8/edit?gid=887441058#gid=887441058",
+
+    tandaTerimaSurat: "https://docs.google.com/spreadsheets/d/16kOOyOlqJrtsyBa7ceDV3zQqH10Blxxjoqi3OY9pUWI/edit?gid=517120259#gid=517120259",
+
+    rapat: "https://docs.google.com/spreadsheets/d/1928rJZzZ5f5n6KK91CDsv-hxKgKqaWyM/edit?gid=812466603#gid=812466603",
+
+    toefl: "https://docs.google.com/spreadsheets/d/1E0FVCIlCF5djkYsiF6uWJGAfhtKYPzD5/edit?gid=2052119437#gid=2052119437"
+
+};
