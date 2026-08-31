@@ -53,11 +53,12 @@ const menuData = [
                     },
 
                     {
-                        title: "TA 2026/2027",
-                        type: "link",
-                        url: "https://docs.google.com/spreadsheets/d/1yGOgpqghLp0qcc7HHle2GGaGArkOBP-i1WKa9tvDJFc/edit?usp=sharing"
+                            title: "TA 2026/2027",
+                            icon: "fa-solid fa-users",
+                            type: "page",
+                            page: "pegawai"
                     },
-                    
+
                 ]
             },
 
@@ -419,6 +420,26 @@ const menuData = [
                         type: "link",
                         url: "https://docs.google.com/spreadsheets/d/1E0FVCIlCF5djkYsiF6uWJGAfhtKYPzD5/edit?gid=2052119437#gid=2052119437"
                     },
+                ]
+            },
+
+             {
+                title: "Perekrutan",
+                icon: "fa-solid fa-chalkboard-user",
+                children: [
+
+                    {
+                        title: "Daftar Pelamar",
+                        type: "link",
+                        url: "https://docs.google.com/spreadsheets/d/1_JFLy4Q1jSD6qu25Ln00Ufld33AgWw1m/edit?usp=sharing&ouid=114555098580813686441&rtpof=true&sd=true"
+                    },
+
+                    {
+                        title: "Data Pelaksanaan Test",
+                        type: "link",
+                        url: "https://docs.google.com/spreadsheets/d/1w_DaNeAaT7CRkpK3MlQgCmhufuIIDUIh/edit?usp=sharing&ouid=114555098580813686441&rtpof=true&sd=true"
+                    },
+                 
                 ]
             },
 
@@ -990,10 +1011,11 @@ const menuData = [
                         url: "https://drive.google.com/drive/folders/1mQSJSD3tLf5_HITku94ad_r4HiIgdSCW"
                     },
 
-                    {
-                        title: "2026/2027",
-                        type: "link",
-                        url: "https://drive.google.com/drive/folders/1fKHlv4k4jU8VnSxWsGZG9WPqWFVtU_BI"
+                   {
+                        title: "TA 2026/2027",
+                        icon: "fa-solid fa-file-signature",
+                        type: "page",
+                        page: "surat"
                     },
 
 
@@ -1027,11 +1049,11 @@ const menuData = [
 ];
 window.links = {
 
-        dataGuru: "https://docs.google.com/spreadsheets/d/1BJvuWwBvw5lS5NFEOD6D4MXMyg1YV3r8/edit?gid=887441058#gid=887441058",
+    dataGuru: "https://docs.google.com/spreadsheets/d/1yGOgpqghLp0qcc7HHle2GGaGArkOBP-i1WKa9tvDJFc/edit?usp=sharing",
 
-    tandaTerimaSurat: "https://docs.google.com/spreadsheets/d/16kOOyOlqJrtsyBa7ceDV3zQqH10Blxxjoqi3OY9pUWI/edit?gid=517120259#gid=517120259",
+    tandaTerimaSurat: "https://docs.google.com/spreadsheets/d/16kOOyOlqJrtsyBa7ceDV3zQqH10Blxxjoqi3OY9pUWI/edit?usp=sharing",
 
-    rapat: "https://docs.google.com/spreadsheets/d/1928rJZzZ5f5n6KK91CDsv-hxKgKqaWyM/edit?gid=812466603#gid=812466603",
+    rapat: "https://docs.google.com/spreadsheets/d/13UhFq-Un_uLMhvtE8aocBi2Vxx9WXLtq/edit?usp=sharing&ouid=105530727018417159438&rtpof=true&sd=true",
 
     toefl: "https://docs.google.com/spreadsheets/d/1E0FVCIlCF5djkYsiF6uWJGAfhtKYPzD5/edit?gid=2052119437#gid=2052119437"
 

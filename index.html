@@ -5,16 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal SDM BPK PENABUR Bandar Lampung</title>
 
-    <!-- Bootstrap 5 -->
+    <!-- Bootstrap 5 & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- CSS -->
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -22,153 +20,121 @@
 
     <!-- HEADER -->
     <nav class="navbar navbar-expand-lg bg-white shadow-sm px-4">
-
         <div class="container-fluid">
-
-<a class="navbar-brand d-flex align-items-center" href="#">
-
-    <img src="images/Logo_BPK_PENABUR.png"
-         ALT="Logo BPK PENABUR"
-         width="45"
-         class="me-3">
-
-    <div>
-
-        <div class="fw-bold text-primary fs-4">
-            Portal SDM
-        </div>
-
-        <small class="text-secondary">
-            BPK PENABUR Bandar Lampung
-        </small>
-
-    </div>
-
-</a>
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="images/Logo_BPK_PENABUR.png" ALT="Logo BPK PENABUR" width="45" class="me-3">
+                <div>
+                    <div class="fw-bold text-primary fs-4">Portal SDM</div>
+                    <small class="text-secondary">BPK PENABUR Bandar Lampung</small>
+                </div>
+            </a>
 
             <div class="ms-auto d-flex align-items-center">
-
-                <span class="me-3 text-secondary">
-                    BPK PENABUR Bandar Lampung
-                </span>
-
+                <span class="me-3 text-secondary">BPK PENABUR Bandar Lampung</span>
                 <div class="dropdown">
-
-                    <button class="btn btn-light dropdown-toggle"
-                            data-bs-toggle="dropdown">
-
-                        <i class="bi bi-person-circle"></i>
-                        Maria
-
+                    <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i> Maria
                     </button>
-
                     <ul class="dropdown-menu dropdown-menu-end">
-
-                        <li>
-                            <a class="dropdown-item" href="#">
-                                Profil
-                            </a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item" href="#">
-                                Logout
-                            </a>
-                        </li>
-
+                        <li><a class="dropdown-item" href="#">Profil</a></li>
+                        <li><a class="dropdown-item" href="#">Logout</a></li>
                     </ul>
-
                 </div>
-
             </div>
-
         </div>
-
     </nav>
 
-    <!-- BODY -->
-     
-
+    <!-- MAIN CONTAINER -->
     <div class="container-fluid">
-
         <div class="row">
 
             <!-- SIDEBAR -->
-
             <aside class="col-md-3 col-lg-2 sidebar p-0">
-
                 <div id="menuContainer"></div>
-
             </aside>
 
-            <!-- CONTENT -->
-
+            <!-- MAIN CONTENT -->
             <main class="col-md-9 col-lg-10 p-4 bg-light">
-
                 <div id="pageContent">
 
-<div class="welcome-card">
+                    <!-- WELCOME CARD -->
+                    <div class="welcome-card mb-4">
+                        <h2 class="fw-bold">👋 Selamat Datang, Maria</h2>
+                        <p class="mb-2">Portal SDM BPK PENABUR Bandar Lampung</p>
+                        <div class="text-secondary">
+                            <div id="tanggalHari"></div>
+                            <div id="jamSekarang"></div>
+                        </div>
+                    </div>
 
-    <h2 class="fw-bold">
-        👋 Selamat Datang, Maria
-    </h2>
+                    <!-- STATS CARDS -->
+                    <div class="row g-3">
+                        <div class="col-xl col-md-6">
+                            <div class="card p-3 shadow-sm text-center">
+                                <p class="mb-1 text-muted">Guru</p>
+                                <h2 id="card-guru" class="fw-bold text-primary mb-0">0</h2>
+                            </div>
+                        </div>
 
-    <p class="mb-2">
-        Portal SDM BPK PENABUR Bandar Lampung
-    </p>
+                        <div class="col-xl col-md-6">
+                            <div class="card p-3 shadow-sm text-center">
+                                <p class="mb-1 text-muted">Karyawan</p>
+                                <h2 id="card-karyawan" class="fw-bold text-primary mb-0">0</h2>
+                            </div>
+                        </div>
 
-    <div class="text-secondary">
+                        <div class="col-xl col-md-6">
+                            <div class="card p-3 shadow-sm text-center">
+                                <p class="mb-1 text-muted">PKWT</p>
+                                <h2 id="card-pkwt" class="fw-bold text-primary mb-0">0</h2>
+                            </div>
+                        </div>
 
-        <div id="tanggalHari"></div>
+                        <div class="col-xl col-md-6">
+                            <div class="card p-3 shadow-sm text-center">
+                                <p class="mb-1 text-muted">PKWTT</p>
+                                <h2 id="card-pkwtt" class="fw-bold text-primary mb-0">0</h2>
+                            </div>
+                        </div>
 
-        <div id="jamSekarang"></div>
+                        <div class="col-xl col-md-6">
+                            <div class="card p-3 shadow-sm text-center">
+                                <p class="mb-1 text-muted">Honor</p>
+                                <h2 id="card-honor" class="fw-bold text-primary mb-0">0</h2>
+                            </div>
+                        </div>
 
+                        <div class="col-xl col-md-6">
+                            <div class="card p-3 shadow-sm text-center">
+                                <p class="mb-1 text-muted">Expatriate</p>
+                                <h2 id="card-expatriate" class="fw-bold text-primary mb-0">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="col-xl col-md-6">
+                            <div class="card p-3 shadow-sm text-center">
+                                <p class="mb-1 text-muted">OS</p>
+                                <h2 id="card-os" class="fw-bold text-primary mb-0">0</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+
+        </div>
     </div>
 
-</div>
-<div class="row g-4">
-
-    <div class="col-xl col-md-6">
-        ... Guru ...
-    </div>
-
-    <div class="col-xl col-md-6">
-        ... Karyawan ...
-    </div>
-
-    <div class="col-xl col-md-6">
-        ... PKWT ...
-    </div>
-
-    <div class="col-xl col-md-6">
-        ... PKWTT ...
-    </div>
-
-    <div class="col-xl col-md-6">
-        ... HONOR ...
-    </div>
-
-        <div class="col-xl col-md-6">
-        ... EXPATRIATE ...
-    </div>
-
-        <div class="col-xl col-md-6">
-        ... OS ...
-    </div>
-
-/div>
-
-    <!-- Bootstrap -->
-
+    <!-- JAVASCRIPT LIBRARIES & SCRIPTS (TARUH PALING BROWSER DI ATAS </body>) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Javascript -->
-
     <script src="js/links.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/app.js"></script>
     <script src="js/pegawai.js"></script>
+    <script src="js/surat.js"></script>
 
 </body>
 </html>
+console.log("✅ Hore! File pegawai.js berhasil dimuat oleh browser.");
+

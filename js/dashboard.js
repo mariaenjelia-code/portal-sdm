@@ -1,9 +1,9 @@
-const API_URL = "https://script.google.com/a/macros/bandarlampung.bpkpenabur.or.id/s/AKfycbwyWp3q5U4MP8qAgsuv2CAXa4AWDqKsnDsXKBfySamYa-WsPS5yYl13zRPQ8zKLWTNM/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbwyWp3q5U4MP8qAgsuv2CAXa4AWDqKsnDsXKBfySamYa-WsPS5yYl13zRPQ8zKLWTNM/exec";
 
 
-function loadDashboard(){
-    
-document.getElementById("pageContent").innerHTML=`
+function loadDashboard() {
+
+    document.getElementById("pageContent").innerHTML = `
 
 <div class="container-fluid">
 
@@ -275,44 +275,68 @@ const opsi = {
     year: 'numeric'
 };
 
-document.getElementById("tanggalHari").innerHTML =
-    tanggal.toLocaleDateString("id-ID", opsi);
+const tanggalElement = document.getElementById("tanggalHari");
+
+if (tanggalElement) {
+    tanggalElement.innerHTML =
+        tanggal.toLocaleDateString("id-ID", opsi);
+}
 
 function updateJam() {
 
     const sekarang = new Date();
 
-    document.getElementById("jamSekarang").innerHTML =
-        sekarang.toLocaleTimeString("id-ID") + " WIB";
+    const jamElement = document.getElementById("jamSekarang");
 
+    // Jika elemen jam tidak ada, hentikan fungsi
+    if (!jamElement) return;
+
+    jamElement.innerHTML =
+        sekarang.toLocaleTimeString("id-ID") + " WIB";
 }
 
 updateJam();
 
 setInterval(updateJam, 1000);
 
-async function loadStatistik(){
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwyWp3q5U4MP8qAgsuv2CAXa4AWDqKsnDsXKBfySamYa-WsPS5yYl13zRPQ8zKLWTNM/exec";
 
-    try{
-
-        const response = await fetch(API_URL);
+async function fetchRekapSDM() {
+    try {
+        const response = await fetch(SCRIPT_URL);
+        if (!response.ok) throw new Error(`HTTP Error! Status: ${response.status}`);
 
         const data = await response.json();
 
-        document.getElementById("totalGuru").textContent = data.guru;
-        document.getElementById("totalKaryawan").textContent = data.karyawan;
-        document.getElementById("totalPKWT").textContent = data.pkwt;
-        document.getElementById("totalPKWTT").textContent = data.pkwtt;
-        document.getElementById("totalHonor").textContent = data.honor;
-        document.getElementById("totalExpatriate").textContent = data.expatriate;
-        document.getElementById("totalOS").textContent = data.os;
+        // 🔍 FITUR DEBUG: Cetak data asli di Console untuk memastikan angka dari Apps Script
+        console.log("DATA DARI GOOGLE APPS SCRIPT:", data);
 
-    }catch(error){
+        // Helper function agar tidak error jika ID HTML tidak ditemukan
+        const setCardValue = (id, value) => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.textContent = (value !== undefined && value !== null) ? value : 0;
+            } else {
+                console.warn(`⚠️ Warning: Elemen HTML dengan id="${id}" tidak ditemukan!`);
+            }
+        };
 
-        console.error(error);
 
+        // Tampilkan data ke masing-masing Card
+        setCardValue("totalGuru", data.guru);
+        setCardValue("totalKaryawan", data.karyawan);
+        setCardValue("totalPKWT", data.pkwt);
+        setCardValue("totalPKWTT", data.pkwtt);
+        setCardValue("totalHonor", data.honor);
+        setCardValue("totalExpatriate", data.expatriate);
+        setCardValue("totalOS", data.os);
+
+    } 
+    catch (error) {
+        console.error("Gagal mengambil data SDM:", error);
     }
-
 }
 
-loadStatistik();
+// Jalankan fungsi
+document.addEventListener("DOMContentLoaded", fetchRekapSDM);
+//loadStatistik();
