@@ -1160,12 +1160,41 @@ function muatTandaTerimaAktif() {
         return;
     }
 
-    const riwayatAktif = dataRiwayatSurat.filter(function(item) {
-        return (
-            normalisasiTanggalSurat(item.tanggalKirim) === tanggal &&
-            String(item.pengurus ?? "").trim().toLowerCase() === pengurus.toLowerCase()
-        );
-    });
+const riwayatAktif = dataRiwayatSurat.filter(function(item) {
+
+    const tanggalRiwayat =
+        normalisasiTanggalSurat(item.tanggalKirim);
+
+    // Cek tanggal normal
+    if (
+        tanggalRiwayat === tanggal &&
+        String(item.pengurus ?? "").trim().toLowerCase() === pengurus.toLowerCase()
+    ) {
+        return true;
+    }
+
+    // Cek alternatif format tanggal MM/DD/YYYY
+    const nilaiTanggal =
+        String(item.tanggalKirim ?? "").trim();
+
+    let tanggalAlternatif = "";
+
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(nilaiTanggal)) {
+        const bagian = nilaiTanggal.split("/");
+
+        tanggalAlternatif =
+            bagian[2] +
+            "-" +
+            bagian[0] +
+            "-" +
+            bagian[1];
+    }
+
+    return (
+        tanggalAlternatif === tanggal &&
+        String(item.pengurus ?? "").trim().toLowerCase() === pengurus.toLowerCase()
+    );
+});
 
     const nomorSudahAda = [];
     riwayatAktif.forEach(function(item) {
@@ -1238,17 +1267,26 @@ function tambahBarisSurat(options) {
     const row = document.createElement("tr");
     row.dataset.sudahTersimpan = sudahTersimpan ? "true" : "false";
 
-    if (sudahTersimpan) {
-        row.innerHTML = `
-            <td class="text-center"></td>
-            <td><strong>${escapeHtml(noSurat || "-")}</strong></td>
-            <td>${escapeHtml(namaSurat || "-")}</td>
-            <td>${escapeHtml(unitPengirim || "-")}</td>
-            <td class="text-center">
-                <span class="badge bg-success">Tersimpan</span>
-            </td>
-        `;
-    } else {
+if (sudahTersimpan) {
+    row.innerHTML = `
+        <td class="text-center"></td>
+        <td><strong>${escapeHtml(noSurat || "-")}</strong></td>
+        <td>${escapeHtml(namaSurat || "-")}</td>
+        <td>${escapeHtml(unitPengirim || "-")}</td>
+        <td class="text-center">
+            <span class="badge bg-success me-2">Tersimpan</span>
+
+            <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                onclick="hapusBarisSurat(this)"
+                title="Hapus dari tanda terima">
+                <i class="bi bi-trash"></i>
+            </button>
+        </td>
+    `;
+}
+    else {
         row.innerHTML = `
             <td class="text-center"></td>
             <td>
@@ -1316,23 +1354,241 @@ function autofillDataSurat(input) {
     namaInput.readOnly = false;
 }
 
-function hapusBarisSurat(button) {
-    const row = button?.closest("tr");
-    const tbody = document.getElementById("batchSuratBody");
-    if (!row || !tbody) return;
+async function hapusBarisSurat(button) {
 
-    if (row.dataset.sudahTersimpan === "true") {
-        alert("Surat yang sudah tersimpan tidak dapat dihapus dari tanda terima ini.");
+    const row =
+        button?.closest("tr");
+
+    const tbody =
+        document.getElementById(
+            "batchSuratBody"
+        );
+
+    if (!row || !tbody) {
         return;
     }
+
+
+    // =====================================
+    // AMBIL DATA BARIS
+    // =====================================
+const noElement =
+    row.querySelector(
+        ".batch-no-surat"
+    );
+
+let noSurat = "";
+
+if (noElement) {
+
+    noSurat =
+        String(
+            noElement.value || ""
+        ).trim();
+
+} else {
+
+    const kolomNoSurat =
+        row.children[1];
+
+    noSurat =
+        kolomNoSurat
+            ? String(
+                kolomNoSurat.textContent || ""
+              ).trim()
+            : "";
+
+}
+
+    if (!noSurat) {
+
+        // Kalau baris baru belum ada No. Surat,
+        // langsung hapus dari tampilan.
+
+        if (tbody.children.length <= 1) {
+
+            alert(
+                "Minimal harus ada satu baris input."
+            );
+
+            return;
+        }
+
+        row.remove();
+        updateNomorBarisSurat();
+        return;
+    }
+
+
+    // =====================================
+    // JIKA SURAT SUDAH TERSIMPAN
+    // =====================================
+
+    if (
+        row.dataset.sudahTersimpan === "true"
+    ) {
+
+        const tanggalElement =
+            document.getElementById(
+                "batchTanggalKirim"
+            );
+
+        const pengurusElement =
+            document.getElementById(
+                "batchPengurusTujuan"
+            );
+
+
+        const tanggalKirim =
+            tanggalElement
+                ? tanggalElement.value.trim()
+                : "";
+
+
+        const pengurus =
+            pengurusElement
+                ? pengurusElement.value.trim()
+                : "";
+
+
+        if (!tanggalKirim || !pengurus) {
+
+            alert(
+                "Tanggal kirim dan pengurus harus tersedia."
+            );
+
+            return;
+        }
+
+
+        // =====================================
+        // KONFIRMASI
+        // =====================================
+
+        const yakin =
+            confirm(
+                "Hapus surat ini dari tanda terima?\n\n" +
+                "No. Surat : " +
+                noSurat +
+                "\nPengurus : " +
+                pengurus +
+                "\nTanggal : " +
+                tanggalKirim +
+                "\n\n" +
+                "Surat akan dihapus dari tanda terima, " +
+                "tetapi tetap tersimpan di DATA_SURAT."
+            );
+
+
+        if (!yakin) {
+            return;
+        }
+
+
+        // =====================================
+        // KIRIM KE APPS SCRIPT
+        // =====================================
+
+        try {
+
+            const response =
+                await fetch(
+                    API_SURAT,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "text/plain;charset=utf-8"
+                        },
+
+                        body:
+                            JSON.stringify({
+
+                                action:
+                                    "hapusSuratTandaTerima",
+
+                                noSurat:
+                                    noSurat,
+
+                                pengurus:
+                                    pengurus,
+
+                                tanggalKirim:
+                                    tanggalKirim
+
+                            })
+                    }
+                );
+
+
+            const hasil =
+                await response.json();
+
+
+            if (!hasil.success) {
+
+                throw new Error(
+                    hasil.message ||
+                    "Surat gagal dihapus."
+                );
+
+            }
+
+
+            alert(
+                hasil.message ||
+                "Surat berhasil dihapus dari tanda terima."
+            );
+
+
+            // =====================================
+            // HAPUS BARIS DARI TAMPILAN
+            // =====================================
+
+            row.remove();
+
+            updateNomorBarisSurat();
+
+
+
+        }
+        catch (error) {
+
+            console.error(
+                "Gagal menghapus surat:",
+                error
+            );
+
+            alert(
+                "Gagal menghapus surat.\n\n" +
+                error.message
+            );
+
+        }
+
+        return;
+    }
+
+
+    // =====================================
+    // BARIS SURAT BARU
+    // =====================================
 
     if (tbody.children.length <= 1) {
-        alert("Minimal harus ada satu baris input.");
+
+        alert(
+            "Minimal harus ada satu baris input."
+        );
+
         return;
     }
 
+
     row.remove();
+
     updateNomorBarisSurat();
+
 }
 
 function updateNomorBarisSurat() {
@@ -2247,19 +2503,34 @@ function pengembalianSurat() {
                     <div class="card border mb-4">
                         <div class="card-header fw-semibold"><i class="bi bi-calendar-check me-2"></i>Data Pengembalian</div>
                         <div class="card-body">
-                            <div class="row g-3">
-                                <div class="col-md-5">
-                                    <label class="form-label fw-semibold">
-                                        Tanggal Kembali <span class="text-danger">*</span>
-                                    </label>
-                                    <input type="date" id="tanggalKembaliBatch" class="form-control">
-                                </div>
-                                <div class="col-md-7">
-                                    <label class="form-label fw-semibold">Catatan</label>
-                                    <input type="text" id="catatanKembaliBatch" class="form-control"
-                                        placeholder="Catatan pengembalian (opsional)">
-                                </div>
-                            </div>
+<div class="row g-3">
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">
+            Tanggal Kembali <span class="text-danger">*</span>
+        </label>
+        <input type="date" id="tanggalKembaliBatch" class="form-control">
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">
+            Diteruskan Kepada
+        </label>
+        <select id="diteruskanKepadaBatch" class="form-select">
+            <option value="">-- Tidak Diteruskan --</option>
+            <option value="Ketua">Ketua</option>
+            <option value="Sekretaris">Sekretaris</option>
+            <option value="Pendidikan">Pendidikan</option>
+            <option value="SDM">SDM</option>
+            <option value="Penasehat">Penasehat</option>
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">Catatan</label>
+        <input type="text" id="catatanKembaliBatch" class="form-control"
+            placeholder="Catatan pengembalian (opsional)">
+    </div>
+</div>
                         </div>
                     </div>
 
@@ -2378,14 +2649,18 @@ function updateJumlahPengembalian() {
 async function simpanPengembalianBatch() {
     const tanggalElement = document.getElementById("tanggalKembaliBatch");
     const catatanElement = document.getElementById("catatanKembaliBatch");
+    const diteruskanElement = document.getElementById("diteruskanKepadaBatch");
 
     if (!tanggalElement || !catatanElement) {
         alert("Form pengembalian tidak ditemukan.");
         return;
     }
 
-    const tanggalKembali = tanggalElement.value.trim();
-    const catatan = catatanElement.value.trim();
+   const tanggalKembali = tanggalElement.value.trim();
+   const catatan = catatanElement.value.trim();
+   const diteruskanKepada = diteruskanElement
+        ? diteruskanElement.value.trim()
+        : "";
 
     if (!tanggalKembali) {
         alert("Tanggal kembali belum dipilih.");
@@ -2406,12 +2681,13 @@ async function simpanPengembalianBatch() {
 
         if (!riwayat) return;
 
-        daftarPengembalian.push({
-            noSurat: String(riwayat.noSurat ?? "").trim(),
-            pengurus: String(riwayat.pengurus ?? "").trim(),
-            tanggalKirim: riwayat.tanggalKirim || "",
-            tanggalKembali: tanggalKembali,
-            catatan: catatan
+    daftarPengembalian.push({
+    noSurat: String(riwayat.noSurat ?? "").trim(),
+    pengurus: String(riwayat.pengurus ?? "").trim(),
+    tanggalKirim: riwayat.tanggalKirim || "",
+    tanggalKembali: tanggalKembali,
+    catatan: catatan,
+    diteruskanKepada: diteruskanKepada
         });
     });
 
@@ -2424,6 +2700,9 @@ async function simpanPengembalianBatch() {
         "Konfirmasi Pengembalian\n\n" +
         "Jumlah surat : " + daftarPengembalian.length +
         "\nTanggal kembali : " + tanggalKembali +
+         (diteruskanKepada
+       ? "\nDiteruskan kepada : " + diteruskanKepada
+       : "\nTidak diteruskan") +
         (catatan ? "\nCatatan : " + catatan : "") +
         "\n\nSemua surat yang dipilih akan ditandai sudah dikembalikan.\n\nApakah data sudah benar?"
     );
