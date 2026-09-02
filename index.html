@@ -79,17 +79,54 @@
             </a>
 
             <div class="ms-auto d-flex align-items-center">
-                <span class="me-3 text-secondary">BPK PENABUR Bandar Lampung</span>
-                <div class="dropdown">
-                    <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown">
-                        <i class="bi bi-person-circle"></i> Maria
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="#">Profil</a></li>
-                        <li><a class="dropdown-item" href="#">Logout</a></li>
-                    </ul>
-                </div>
-            </div>
+    <span class="me-3 text-secondary">
+        BPK PENABUR Bandar Lampung
+    </span>
+
+    <div class="dropdown">
+
+        <button
+            class="btn btn-light dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+
+            <i class="bi bi-person-circle me-1"></i>
+
+            <span id="namaUserLogin">Pengguna</span>
+
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end">
+
+            <li>
+                <h6 class="dropdown-header">
+                    <span id="emailUserLogin">
+                        -
+                    </span>
+                </h6>
+            </li>
+
+            <li>
+                <hr class="dropdown-divider">
+            </li>
+
+            <li>
+                <a
+                    class="dropdown-item"
+                    href="#"
+                    onclick="netlifyIdentity.logout(); return false;">
+
+                    <i class="bi bi-box-arrow-right me-2"></i>
+                    Logout
+
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+</div>
         </div>
     </nav>
 
@@ -189,66 +226,163 @@
 <script>
 window.addEventListener("load", function () {
 
-    console.log("🔐 Sistem login Portal SDM dimulai...");
+    console.log("🔐 Sistem Login Portal SDM aktif.");
 
-    const loginScreen = document.getElementById("loginScreen");
-    const appContent = document.getElementById("appContent");
+    const loginScreen =
+        document.getElementById("loginScreen");
 
-    console.log("loginScreen:", loginScreen);
-    console.log("appContent:", appContent);
-    console.log("netlifyIdentity:", typeof netlifyIdentity);
+    const appContent =
+        document.getElementById("appContent");
 
-    if (!loginScreen || !appContent) {
-        console.error("❌ Elemen login atau appContent tidak ditemukan.");
-        return;
-    }
+    const namaUserLogin =
+        document.getElementById("namaUserLogin");
+
+    const emailUserLogin =
+        document.getElementById("emailUserLogin");
+
+
+    // =====================================
+    // TAMPILKAN LOGIN
+    // =====================================
 
     function tampilkanLogin() {
 
-        console.log("🔐 Menampilkan halaman LOGIN");
+        console.log("🔐 Pengguna belum login.");
 
-        loginScreen.style.display = "flex";
-        appContent.style.display = "none";
+        if (loginScreen) {
+            loginScreen.style.display = "flex";
+        }
+
+        if (appContent) {
+            appContent.style.display = "none";
+        }
+
     }
+
+
+    // =====================================
+    // TAMPILKAN PORTAL
+    // =====================================
 
     function tampilkanPortal(user) {
 
-        console.log("✅ User login:", user.email);
+        console.log(
+            "✅ LOGIN BERHASIL:",
+            user.email
+        );
 
-        loginScreen.style.display = "none";
-        appContent.style.display = "block";
+
+        if (loginScreen) {
+            loginScreen.style.display = "none";
+        }
+
+        if (appContent) {
+            appContent.style.display = "block";
+        }
+
+
+        // =================================
+        // TAMPILKAN EMAIL USER
+        // =================================
+
+        if (emailUserLogin) {
+
+            emailUserLogin.textContent =
+                user.email || "-";
+
+        }
+
+
+        // =================================
+        // TAMPILKAN NAMA USER
+        // =================================
+
+        let nama =
+            user.user_metadata &&
+            user.user_metadata.full_name
+                ? user.user_metadata.full_name
+                : "";
+
+
+        // Jika nama belum tersedia,
+        // gunakan bagian sebelum @
+
+        if (!nama && user.email) {
+
+            nama =
+                user.email
+                    .split("@")[0]
+                    .replace(/[._-]/g, " ");
+
+        }
+
+
+        if (!nama) {
+            nama = "Pengguna";
+        }
+
+
+        if (namaUserLogin) {
+
+            namaUserLogin.textContent =
+                nama;
+
+        }
+
     }
 
-    // Cek user yang sedang login
-    const user = netlifyIdentity.currentUser();
 
-    console.log("User saat ini:", user);
+    // =====================================
+    // CEK USER SAAT HALAMAN DIBUKA
+    // =====================================
+
+    const user =
+        netlifyIdentity.currentUser();
+
 
     if (user) {
+
         tampilkanPortal(user);
+
     } else {
+
         tampilkanLogin();
+
     }
 
-    // Ketika login berhasil
-    netlifyIdentity.on("login", function (user) {
 
-        console.log("✅ LOGIN BERHASIL:", user.email);
+    // =====================================
+    // EVENT LOGIN
+    // =====================================
 
-        tampilkanPortal(user);
+    netlifyIdentity.on(
+        "login",
+        function (user) {
 
-        netlifyIdentity.close();
+            tampilkanPortal(user);
 
-    });
+            netlifyIdentity.close();
 
-    // Ketika logout
-    netlifyIdentity.on("logout", function () {
+        }
+    );
 
-        console.log("🚪 LOGOUT");
 
-        tampilkanLogin();
+    // =====================================
+    // EVENT LOGOUT
+    // =====================================
 
-    });
+    netlifyIdentity.on(
+        "logout",
+        function () {
+
+            console.log(
+                "🚪 Pengguna berhasil logout."
+            );
+
+            tampilkanLogin();
+
+        }
+    );
 
 });
 </script>
