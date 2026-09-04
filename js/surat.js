@@ -2571,10 +2571,43 @@ function renderPengembalianSurat() {
         if (String(riwayat.tanggalKembali ?? "").trim() !== "") return;
 
         const pengurus = String(riwayat.pengurus ?? "").trim();
-        const tanggalKirim = normalisasiTanggalSurat(riwayat.tanggalKirim);
+        const tanggalKirim =
+    normalisasiTanggalSurat(riwayat.tanggalKirim);
 
-        if (filterPengurus && pengurus.toLowerCase() !== filterPengurus) return;
-        if (tanggalFilter && tanggalKirim !== tanggalFilter) return;
+if (
+    filterPengurus &&
+    pengurus.toLowerCase() !== filterPengurus
+) {
+    return;
+}
+
+if (tanggalFilter) {
+
+    let tanggalCocok = tanggalKirim === tanggalFilter;
+
+    // Cek alternatif jika tanggal dari API terbaca sebagai MM/DD/YYYY
+    const nilaiTanggal =
+        String(riwayat.tanggalKirim ?? "").trim();
+
+    if (
+        !tanggalCocok &&
+        /^\d{2}\/\d{2}\/\d{4}$/.test(nilaiTanggal)
+    ) {
+        const bagian = nilaiTanggal.split("/");
+
+        const tanggalAlternatif =
+            bagian[2] +
+            "-" +
+            bagian[0] +
+            "-" +
+            bagian[1];
+
+        tanggalCocok =
+            tanggalAlternatif === tanggalFilter;
+    }
+
+    if (!tanggalCocok) return;
+}
 
         const surat = suratUnik.find(function(item) {
             return String(item.noSurat ?? "").trim() === String(riwayat.noSurat ?? "").trim();
