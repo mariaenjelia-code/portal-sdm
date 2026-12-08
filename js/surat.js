@@ -389,6 +389,10 @@ function loadSurat() {
                                     </th>
 
                                     <th>
+                                        SARPRAS
+                                    </th>
+
+                                    <th>
                                         Pendidikan
                                     </th>
 
@@ -886,6 +890,7 @@ function loadSurat() {
                                     <th>Unit Pengirim</th>
                                     <th>Ketua</th>
                                     <th>Sekretaris</th>
+                                    <th>SARPRAS</th>
                                     <th>Pendidikan</th>
                                     <th>SDM</th>
                                     <th>Penasehat</th>
@@ -968,6 +973,7 @@ function renderSurat() {
                 <td>${unit}</td>
                 <td>${formatStatusPengurus(surat.noSurat, "Ketua")}</td>
                 <td>${formatStatusPengurus(surat.noSurat, "Sekretaris")}</td>
+                <td>${formatStatusPengurus(surat.noSurat, "SARPRAS")}</td>
                 <td>${formatStatusPengurus(surat.noSurat, "Pendidikan")}</td>
                 <td>${formatStatusPengurus(surat.noSurat, "SDM")}</td>
                 <td>${formatStatusPengurus(surat.noSurat, "Penasehat")}</td>
@@ -1082,6 +1088,7 @@ function tambahSurat() {
                                         <option value="">Pilih Pengurus</option>
                                         <option value="Ketua">Ketua</option>
                                         <option value="Sekretaris">Sekretaris</option>
+                                        <option value="SARPRAS">SARPRAS</option>
                                         <option value="Pendidikan">Pendidikan</option>
                                         <option value="SDM">SDM</option>
                                         <option value="Penasehat">Penasehat</option>
@@ -2458,6 +2465,7 @@ function pengembalianSurat() {
                                         <option value="">Semua Pengurus</option>
                                         <option value="Ketua">Ketua</option>
                                         <option value="Sekretaris">Sekretaris</option>
+                                        <option value="SARPRAS">SARPRAS</option>
                                         <option value="Pendidikan">Pendidikan</option>
                                         <option value="SDM">SDM</option>
                                         <option value="Penasehat">Penasehat</option>
@@ -2519,6 +2527,7 @@ function pengembalianSurat() {
             <option value="">-- Tidak Diteruskan --</option>
             <option value="Ketua">Ketua</option>
             <option value="Sekretaris">Sekretaris</option>
+            <option value="SARPRAS">SARPRAS</option>
             <option value="Pendidikan">Pendidikan</option>
             <option value="SDM">SDM</option>
             <option value="Penasehat">Penasehat</option>
@@ -2533,13 +2542,22 @@ function pengembalianSurat() {
 </div>
                         </div>
                     </div>
+                    
+                            </div>
 
+                        </div>
+
+                    </div>
                     <div class="d-flex justify-content-end gap-2">
                         <button type="button" class="btn btn-secondary" onclick="loadSurat()">Batal</button>
                         <button type="button" class="btn btn-success" onclick="simpanPengembalianBatch()">
                             <i class="bi bi-check-circle me-1"></i>Simpan Pengembalian
                         </button>
+                                        </div>
+
+                                           </div>
                     </div>
+        
                 </div>
             </div>
         </div>
@@ -2547,6 +2565,7 @@ function pengembalianSurat() {
 
     renderPengembalianSurat();
 }
+
 
 // =====================================
 // RENDER PENGEMBALIAN
@@ -2674,6 +2693,8 @@ function updateJumlahPengembalian() {
     const jumlah = document.getElementById("jumlahDipilihPengembalian");
     if (jumlah) jumlah.textContent = semua.length + " surat dipilih";
 }
+
+
 
 // =====================================
 // SIMPAN PENGEMBALIAN BATCH
